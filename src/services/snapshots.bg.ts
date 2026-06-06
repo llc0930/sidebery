@@ -926,6 +926,11 @@ async function limitSnapshots() {
   // Always keep the latest snapshot
   if (toRemove.length === SnapshotFileList.len) toRemove.shift()
 
+  const oldestInfo = snapshotFilesInfo[snapshotFilesInfo.length - 1]
+  if (oldestInfo && toRemove[toRemove.length - 1] === oldestInfo.id) {
+    toRemove.pop()
+  }
+
   return removeSnapshots(toRemove)
 }
 
